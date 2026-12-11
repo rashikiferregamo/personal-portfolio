@@ -1,5 +1,8 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#caff39"><meta name="description" content="MusicLovers: Discover your next favorite. Then your next. Then your next."><title>MusicLovers — Discover your next favorite!</title>
+<script>/* Keep the public URL clean even when a referral service adds tracking parameters. */
+(()=>{const params=new URLSearchParams(location.search);let changed=false;for(const key of [...params.keys()]){if(key.toLowerCase().startsWith("utm_")){params.delete(key);changed=true;}}if(changed){const search=params.toString();history.replaceState(history.state,"",location.pathname+(search?"?"+search:"")+location.hash);}})();
+</script>
 <style>
 /* DESIGN: one quiet entry screen; an immersive recommendation stream; a disproportionate next button. */
 :root{--paper:#f5f3ee;--white:#fffefb;--ink:#25271f;--quiet:#74776e;--line:#dcded6;--flash:#dcf063;--glow:#c9e351;--h:65px}

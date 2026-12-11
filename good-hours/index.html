@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Good Hours is an interactive webtext about progress, fulfillment, and what digital interfaces can count.">
+<title>Good Hours — An interactive webtext</title>
+<style>
+:root{--paper:#f3f2eb;--chalk:#fafaf5;--ink:#1d2723;--muted:#68776d;--rule:#d1d8d0;--leaf:#3f654f;--spring:#c1f0b9;--ocean:#1c3027;--pane:#e5ebe2;--progress:0;--accent-hue:145;font-family:Inter,'Helvetica Neue',Helvetica,Arial,sans-serif; color:var(--ink); background:var(--paper); font-synthesis:none}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-width:320px}button,input,textarea{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #82b88d;outline-offset:5px}a{color:inherit;text-underline-offset:4px}a:hover{text-decoration-thickness:2px}button:disabled{cursor:not-allowed;opacity:.55}em{font-weight:400;font-style:italic;font-family:Georgia,'Times New Roman',serif}.skip-link{position:fixed;top:-100px;left:12px;z-index:1000;background:#fff;padding:14px}.skip-link:focus{top:14px}
+.site-header{height:82px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(22px,4vw,70px);gap:24px;background:var(--paper);border-bottom:1px solid var(--rule);position:relative;z-index:5}.brand{display:inline-flex;align-items:center;gap:8px;border:0;background:none;font-size:24px;font-weight:650;letter-spacing:-1.7px;padding:0;color:var(--ink)}.brand-dot{color:#87b895;margin-left:-8px}.brand-mark{position:relative;display:grid;grid-template-columns:repeat(2,7px);grid-template-rows:repeat(2,7px);gap:3px;margin-right:6px;transform:rotate(-8deg)}.brand-mark span{display:block;width:7px;height:7px;background:#2b5b44;border-radius:8px}.brand-mark span:nth-child(2){opacity:.35}.brand-mark span:nth-child(3){opacity:.65}.header-center{font-size:12px;letter-spacing:.085em;color:var(--muted)}.header-actions{display:flex;gap:28px;align-items:center}.header-text{border:0;padding:12px 0;background:none;color:var(--ink);font-size:12px;text-decoration:none;white-space:nowrap}.header-text:hover{text-decoration:underline}.tiny-count{display:inline-flex;align-items:center;justify-content:center;margin-left:5px;font-size:10px;min-width:16px}.site-shell{display:grid;grid-template-columns:minmax(0,1fr)}.site-shell.advanced{grid-template-columns:minmax(0,1fr) minmax(238px,23vw)}.site-shell.advanced:has(.pleasure-view.is-active){grid-template-columns:minmax(0,1fr) minmax(238px,23vw)}.site-shell main{min-width:0}.view{animation:emerge .48s ease both;min-height:calc(100vh - 82px);padding:36px clamp(24px,5.5vw,91px) 110px;position:relative}.view[hidden]{display:none!important}@keyframes emerge{from{opacity:.6;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}.page-index{display:flex;align-items:center;justify-content:space-between;font-size:11px;letter-spacing:.16em;color:#768079;margin-bottom:80px;gap:24px}.eyebrow,.next-caption,.meaning-index,.column-eyebrow{font-size:11px;letter-spacing:.15em;font-weight:700;color:#6c816d;margin:0}.eyebrow{margin-bottom:26px}.intro{max-width:none;padding-bottom:28px}.hero-copy{max-width:1100px}.hero-copy h1{font-size:clamp(64px,9vw,145px);letter-spacing:-.075em;line-height:.97;font-weight:500;margin:0;max-width:1110px}.hero-copy h1 em{font-size:1.075em;letter-spacing:-.085em;color:#66816d}.hero-sub{color:var(--muted);font-size:clamp(15px,1.35vw,18px);margin:32px 0 82px;max-width:620px;line-height:1.65}.choice-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}.choice{min-width:0;min-height:280px;border:1px solid #cad1c8;border-radius:3px;text-align:left;background:#eeefe8;padding:24px 26px 29px;display:flex;flex-direction:column;transition:background .3s,transform .3s,border-color .3s,box-shadow .3s;color:var(--ink)}.choice:hover,.choice:focus-visible{transform:translateY(-4px);background:#dce7dc;border-color:#8eaa8f;box-shadow:0 12px 30px rgba(41,71,49,.09)}.choice-num{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.11em;color:#667468}.choice-num span{font-size:17px}.choice-icon{display:flex;justify-content:center;align-items:center;flex:1;color:#527961}.choice-icon svg{width:132px;height:92px}.choice-title{font-size:clamp(25px,3vw,37px);font-family:Georgia,'Times New Roman',serif;letter-spacing:-.045em;display:flex;justify-content:space-between;align-items:center}.choice-title .arrow-inline{font-family:Arial,sans-serif;font-size:18px}.choice-desc{font-size:13px;margin-top:10px;color:#647269;line-height:1.45}.intro-bottom{display:flex;justify-content:space-between;font-size:10px;letter-spacing:.17em;color:#79867e;margin-top:55px}
+.lab-view{padding-bottom:120px}.section-head{max-width:920px;margin-bottom:70px}.section-head h1,.pleasure-intro h1,.recap-header h1,.notes-header h1{font-size:clamp(54px,7vw,105px);line-height:1.04;letter-spacing:-.075em;margin:0 0 32px;font-weight:500}.section-head h1 em,.notes-header h1 em,.recap-header h1 em{color:#749277;letter-spacing:-.06em}.section-intro{font-size:19px;line-height:1.6;max-width:570px;color:var(--muted)}.experiment-box{max-width:1080px;background:#eef1eb;border:1px solid #c9d4ca;padding:22px 28px 26px;border-radius:3px}.experiment-heading{font-size:11px;letter-spacing:.14em;color:#607466;display:flex;justify-content:space-between;gap:12px;align-items:center}.mini-tag{border:1px solid #b8c6b6;border-radius:40px;padding:8px 12px;letter-spacing:.02em;font-size:11px}.wave-canvas{width:100%;height:310px;display:block;margin:16px 0;border-bottom:1px solid #d0d8cd}.wave-labels{display:flex;gap:24px;color:#627266;font-size:12px;align-items:center;flex-wrap:wrap}.wave-labels span{display:inline-flex;align-items:center;gap:7px}.wave-labels i{display:block;width:15px;height:2px;background:#4a6f56}.wave-labels .line-b{background:#af9978}.wave-labels .line-c{background:#2c3f31}.control-label{display:flex;justify-content:space-between;margin:50px 0 19px;align-items:center;font-size:11px;letter-spacing:.11em;color:#607365}.control-label strong{font-size:22px;color:var(--ink);letter-spacing:-.02em}input[type=range]{width:100%;accent-color:#456d51;cursor:pointer}.lab-help{font-size:13px;line-height:1.65;color:#6d7b70;max-width:630px;margin:18px 0}.experiment-actions,.perception-controls{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:25px}.button-small,.outline-cta{border:1px solid #869d88;background:transparent;padding:13px 19px;color:#274932;border-radius:2px;font-size:13px;transition:background .2s}.button-small:hover,.outline-cta:hover{background:#d9e7da}.quiet-hint{font-size:12px;color:#7d887e;line-height:1.45}.meaning-panel{max-width:790px;margin:75px 0 55px;padding:0 0 0 26px;border-left:2px solid #a6bca8}.meaning-panel p{font-size:clamp(22px,2.4vw,35px);font-family:Georgia,serif;line-height:1.37;letter-spacing:-.025em;margin:20px 0}.inline-link,.text-cta{padding:8px 0;border:0;background:none;text-decoration:underline;text-underline-offset:5px;color:#3e7550;font-size:14px;text-align:left}.inline-link:hover,.text-cta:hover{color:#122e1e}.revealed-rule{line-height:1.7;max-width:610px;background:#e4ede2;padding:20px;margin-top:24px;font-size:15px}.revealed-rule a{color:#385b3d}.reflection-panel{max-width:690px;display:flex;flex-direction:column;gap:18px;margin:45px 0 100px}.reflection-panel label{font-size:12px;letter-spacing:.1em;font-weight:600}.reflection-panel textarea{background:#fafbf7;border:1px solid #b7c5b7;border-radius:2px;padding:14px 16px;resize:vertical;color:var(--ink);min-height:84px;font-size:15px}.saved-feedback{min-height:16px;font-size:12px;color:#577e59}.next-row{background:#c5e9bd;max-width:1060px;display:flex;justify-content:space-between;align-items:center;gap:30px;padding:35px 40px;min-height:175px;margin-top:40px}.next-row p{font-size:clamp(22px,2.5vw,33px);font-family:Georgia,serif;margin:15px 0 0;max-width:560px;line-height:1.25;letter-spacing:-.03em}.primary-cta,.accent-button{background:#1c3526;color:#f3f8ef;border:1px solid #1c3526;border-radius:2px;padding:16px 21px;font-size:14px;white-space:nowrap;transition:transform .2s,background .2s;min-height:48px}.primary-cta:hover,.accent-button:hover{background:#335b3b;transform:translateY(-2px)}.primary-cta span,.accent-button span,.light-cta span{padding-left:14px}.alternate-path{display:flex;flex-wrap:wrap;gap:34px;margin:32px 0}.alternate-path button{font-size:12px;color:#587563;background:transparent;border:0;text-decoration:underline;text-underline-offset:4px;padding:5px 0}.alternate-path button:hover{color:#1c3c29}
+.perception-plate{display:grid;grid-template-columns:1fr 1fr;width:100%;max-width:1040px;min-height:330px;border-radius:2px;overflow:hidden}.color-room{display:flex;justify-content:center;align-items:center;min-height:330px;transition:background .55s}.room-left{background:#f4ecda}.room-right{background:#243f35}.perception-plate.alternate .room-left{background:#657585}.perception-plate.alternate .room-right{background:#ede8ec}.inner-color{width:33%;max-width:175px;aspect-ratio:1;background:#a1afa2;border-radius:1px;box-shadow:0 6px 16px rgba(0,0,0,.04)}#colorReveal{opacity:0;transition:opacity .4s;min-height:26px}.revealed#colorReveal{opacity:1}.perception-controls{margin:26px 0 10px}
+.sketch-box{padding-bottom:20px}.sketch-box canvas{display:block;width:100%;height:auto;aspect-ratio:1000/530;background:radial-gradient(circle at 50% 45%,#fff,#f3f7f1);margin:20px 0 0;border:1px solid #d3dbce;cursor:crosshair;touch-action:none}.draw-actions{display:flex;justify-content:space-between;flex-wrap:wrap;gap:18px;margin-top:20px}.draw-left{display:flex;gap:10px}.draw-right{margin-left:auto}.accent-button{background:#427553;border-color:#427553}
+.pleasure-view{background:#101b16;color:#d2e4d0}.pleasure-view .page-index{margin-bottom:40px}.dark-index{color:#7f9683}.pleasure-intro{max-width:800px}.pleasure-intro h1{font-size:clamp(54px,6.3vw,96px)}.pleasure-intro h1 em{color:#a6d4aa}.pleasure-intro p:not(.eyebrow){color:#9db09f;line-height:1.6;max-width:490px}.pleasure-field{height:clamp(340px,58vw,660px);margin:45px 0 15px;background:#101a15;position:relative;border:1px solid #233b2e;overflow:hidden}.pleasure-field canvas{width:100%;height:100%;display:block;touch-action:pan-y}.field-tap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:18px 23px;color:#d6eed2;border:1px solid rgba(204,242,207,.35);border-radius:50%;background:rgba(22,38,28,.25);font-size:12px;letter-spacing:.08em;backdrop-filter:blur(3px);transition:border-color .2s,background .2s}.field-tap:hover{border-color:#ddf5dc;background:rgba(35,65,45,.4)}.field-tap span{font-size:19px;margin-left:9px}.pleasure-tools{display:flex;justify-content:space-between;align-items:center;gap:20px;color:#829a86;font-size:12px;margin-bottom:85px;flex-wrap:wrap}.sound-button{color:#c6dec4;border:1px solid #405e49;background:transparent;padding:11px 17px;font-size:12px}.sound-button[aria-pressed=true]{background:#315c39;border-color:#5d9b65}.pleasure-bottom{border-top:1px solid #375041;padding:35px 0;display:flex;align-items:center;justify-content:space-between;gap:20px}.pleasure-bottom p{font-family:Georgia,serif;font-size:clamp(23px,2.7vw,33px);color:#d1e4d0;margin:14px 0}.light-cta{background:#c1e8b9;color:#1c3725;border:1px solid #c1e8b9;padding:16px 20px;font-size:14px;white-space:nowrap}.light-cta:hover{background:#e0f4d9}.alternate-dark button{color:#a0c5a4}
+.recap-header{max-width:820px}.recap-header h1{margin-top:25px}.recap-text{font-size:19px;color:var(--muted);line-height:1.6}.recap-stat{background:#d6ead0;padding:45px clamp(22px,4vw,55px);max-width:1020px;margin:60px 0}.recap-stat>span{font-size:11px;letter-spacing:.15em;color:#406648}.recap-stat strong{display:block;font-size:clamp(85px,14vw,185px);font-weight:400;letter-spacing:-.09em;line-height:1.3}.bar-track{height:8px;background:#aec4aa;max-width:810px}.bar-fill{height:100%;width:0;background:#376544;transition:width .5s}.recap-stat p{color:#628267;font-size:13px;margin-top:15px}.recap-comparison{display:grid;grid-template-columns:1fr 1fr;max-width:1020px;gap:2px;border:1px solid #ced5cb;background:#c9d0c5}.recap-column{padding:38px;background:var(--chalk);min-height:375px}.column-eyebrow{display:block;margin-bottom:32px}.record-row{display:flex;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px solid #dde1d9;font-size:15px}.record-row strong{font-size:17px;font-weight:500}.recap-column.unknown{background:#f0f2eb}.unknown>p:first-of-type{font-size:24px;font-family:Georgia,serif;line-height:1.3;min-height:50px}.unknown-line{display:flex;justify-content:space-between;border-bottom:1px solid #d3dcd3;padding:13px 0;font-size:15px}.unknown-line span{color:#7e8d7c}.unknown .subtle-copy{font-size:13px;color:#849485;margin-top:21px}.recap-actions{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.final-reflection{margin:55px 0}
+.notes-view{background:#fafaf5}.notes-header{max-width:850px}.notes-header p:not(.eyebrow){font-size:19px;color:var(--muted);line-height:1.6}.notes-article{max-width:800px;margin-top:95px;font-size:16px;line-height:1.85}.notes-article h2{font-family:Georgia,serif;font-size:35px;font-weight:400;letter-spacing:-.035em;margin:70px 0 22px}.notes-article p{margin:18px 0 28px}.source-list{padding-left:22px}.source-list li{margin:20px 0}.notes-footer{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:100px}
+.engagement-panel{position:sticky;top:0;height:100vh;align-self:start;background:#d6eecb;border-left:1px solid #adcaac;padding:28px 27px 30px;display:flex;flex-direction:column;gap:20px;animation:slidein .35s both;z-index:2}.engagement-panel[hidden]{display:none}.panel-top{display:flex;justify-content:space-between;align-items:center;font-size:9px;font-weight:600;letter-spacing:.12em;color:#597c59;gap:5px}.engagement-value{margin-top:9vh}.activity-prelude{font-size:12px;color:#426947}.engagement-value strong{display:block;font-weight:500;font-size:clamp(55px,8vw,100px);line-height:1.2;letter-spacing:-.09em}.engagement-value strong span{font-size:.42em;margin-left:6px;letter-spacing:0}.activity-bar{height:6px;background:#bbd4b6;overflow:hidden}.activity-fill{height:100%;width:0;background:#376243;transition:width .4s}.engagement-value p{font-size:11px;color:#537959}.panel-stats{display:flex;flex-direction:column;gap:12px;padding-top:20px;border-top:1px solid #bdd3b9;color:#56705b;font-size:12px}.panel-stats b{font-size:17px;margin-right:10px;color:#263d2e;font-weight:500}.panel-rec{border-top:1px solid #b1c8ab;padding-top:28px;margin-top:auto}.panel-rec>span{font-size:10px;letter-spacing:.1em;color:#5c7d5f}.panel-rec h3{font-family:Georgia,serif;font-weight:400;font-size:clamp(20px,2.3vw,29px);line-height:1.25;margin:18px 0 22px}.panel-rec-button{border:0;background:#315c3a;color:#f7fff4;padding:13px 18px;font-size:12px;width:100%;text-align:left;display:flex;justify-content:space-between}.panel-rec-button:hover{background:#46784b}.panel-end{margin-top:10px;border:0;padding:14px 0;text-align:left;text-decoration:underline;color:#56715a;background:transparent;font-size:12px}.site-footer{display:flex;gap:20px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:26px clamp(24px,5.5vw,91px);border-top:1px solid var(--rule);font-size:10px;letter-spacing:.12em;color:#748178}.site-footer button{border:0;background:none;color:#516d56;text-decoration:underline;cursor:pointer}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(30px);opacity:0;pointer-events:none;background:#1e3929;color:#e6f4e2;padding:14px 21px;font-size:13px;z-index:999;transition:opacity .25s,transform .25s;max-width:calc(100vw - 40px);text-align:center}.toast.is-visible{opacity:1;transform:translateX(-50%) translateY(0)}@keyframes slidein{from{opacity:0;transform:translateX(13px)}to{opacity:1;transform:translateX(0)}}
+.site-header.is-engaged .header-center{display:none}.site-header.is-engaged{border-bottom-color:#a9c7a9}.site-header.is-engaged #sessionNav{color:#2f7542;font-weight:600}.view a:not(.primary-cta){transition:opacity .2s}.view a:hover{opacity:.72}
+@media(max-width:970px){.site-shell.advanced{grid-template-columns:minmax(0,1fr)}.engagement-panel{position:fixed;top:auto;bottom:0;left:0;right:0;height:auto;padding:10px 20px;display:grid;grid-template-columns:1fr auto;gap:5px;align-items:center;border:1px solid #a9caaa;border-bottom:0;box-shadow:0 -2px 20px rgba(0,0,0,.07)}.engagement-panel .panel-top,.engagement-panel .panel-stats,.engagement-panel .panel-rec,.engagement-panel .panel-end{display:none}.engagement-panel .engagement-value{margin:0;display:flex;align-items:center;gap:12px}.engagement-panel .engagement-value strong{font-size:25px}.engagement-panel .activity-bar{width:20vw;min-width:62px}.engagement-panel .engagement-value p{font-size:10px;margin:0}.engagement-panel .activity-prelude{display:none}.engagement-panel::after{content:'YOUR PROGRESS';letter-spacing:.12em;font-size:9px}.site-shell.advanced .view{padding-bottom:140px}}
+@media(max-width:700px){.site-header{height:68px;padding:0 20px}.header-center{display:none}.brand{font-size:21px}.header-actions{gap:13px}.header-text{font-size:11px}.view{padding:23px 21px 80px;min-height:calc(100vh - 68px)}.page-index{margin-bottom:55px;font-size:9px}.page-index span:last-child{font-size:9px;text-align:right}.hero-copy h1{font-size:clamp(57px,11vw,85px);line-height:1}.hero-sub{margin:25px 0 45px}.choice-grid{grid-template-columns:1fr;gap:12px}.choice{min-height:164px;padding:18px 22px;display:grid;grid-template-columns:1fr 95px;grid-template-areas:'num icon' 'title icon' 'desc icon';gap:5px}.choice-num{grid-area:num}.choice-title{grid-area:title;font-size:29px}.choice-desc{grid-area:desc}.choice-icon{grid-area:icon}.choice-icon svg{width:90px}.intro-bottom{margin-top:36px}.section-head{margin-bottom:38px}.section-head h1,.pleasure-intro h1,.recap-header h1,.notes-header h1{font-size:clamp(52px,10.4vw,77px)}.section-intro{font-size:16px}.experiment-box{padding:17px 14px}.wave-canvas{height:215px}.wave-labels{gap:13px;font-size:10px}.meaning-panel{margin:55px 0 42px;padding-left:20px}.next-row{flex-direction:column;align-items:stretch;padding:27px 22px}.next-row p{font-size:26px}.next-row .primary-cta{width:100%}.perception-plate,.color-room{min-height:250px}.color-room{min-height:250px}.recap-stat{margin:45px 0 20px;padding:25px 22px}.recap-comparison{grid-template-columns:1fr}.recap-column{min-height:0}.pleasure-field{height:410px;margin:30px 0}.pleasure-bottom{flex-direction:column;align-items:stretch}.light-cta{width:100%}.draw-actions{display:flex;align-items:stretch}.draw-left{flex:1}.draw-right{margin:0}.draw-right button{width:100%}.notes-article{margin-top:50px}.notes-article h2{font-size:29px}.site-footer{padding:24px 21px;gap:9px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* Keep programmatic screen-heading focus from drawing a browser outline over typography. */
+h1[tabindex="-1"]:focus{outline:none}
+/* A keyboard skip link remains available without appearing in full-page captures. */
+.skip-link{top:12px;transform:translateY(-200vh)}
+.skip-link:focus{transform:none}
+.brand{white-space:nowrap}
+@media(max-width:700px){.site-header{gap:10px}.brand{font-size:19px;letter-spacing:-1.1px}.header-actions{gap:12px}.header-text{font-size:10px}}
+@media(max-width:360px){.header-actions [data-go="notes"]{display:none}.brand{font-size:18px}}
+
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" id="siteHeader">
+  <button type="button" id="homeLink" class="brand" aria-label="Good Hours home"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>good hours<span class="brand-dot">.</span></button>
+  <div class="header-center" id="headerCenter">a little time for something good</div>
+  <nav class="header-actions" aria-label="Site navigation">
+    <button type="button" class="header-text" data-go="notes">about the project</button>
+    <button type="button" class="header-text" id="sessionNav">your session <span id="sessionCount" class="tiny-count" aria-hidden="true"></span></button>
+  </nav>
+</header>
+<div class="site-shell" id="siteShell">
+  <main id="main" tabindex="-1">
+    <section class="view intro is-active" data-view="home" aria-labelledby="introTitle">
+      <div class="page-index"><span>01 / THE BEGINNING</span><span>YOUR TIME IS YOURS</span></div>
+      <div class="hero-copy">
+        <p class="eyebrow">SOMEWHERE TO START</p>
+        <h1 id="introTitle">What would make this a <em>good</em> hour?</h1>
+        <p class="hero-sub">Follow a curiosity. Make something. Take a moment. You can leave whenever you like.</p>
+      </div>
+      <div class="choice-grid" role="group" aria-label="Choose your intention">
+        <button class="choice" type="button" data-start="learn">
+          <span class="choice-num">01 <span aria-hidden="true">↗</span></span>
+          <span class="choice-icon" aria-hidden="true"><svg viewBox="0 0 120 92"><path d="M4 54 C22 8 33 8 49 54 S75 100 90 54 S106 12 116 54" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 45 C22 -1 33 -1 49 45 S75 91 90 45 S106 3 116 45" fill="none" stroke="currentColor" stroke-width="1" opacity=".4"/></svg></span>
+          <span class="choice-title">Understand<span class="arrow-inline">↗</span></span>
+          <span class="choice-desc">Why can two notes make a third rhythm?</span>
+        </button>
+        <button class="choice" type="button" data-start="create">
+          <span class="choice-num">02 <span aria-hidden="true">↗</span></span>
+          <span class="choice-icon" aria-hidden="true"><svg viewBox="0 0 120 92"><path d="M18 67 C30 10 76 20 65 52 S46 102 83 72 S120 17 103 18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="103" cy="18" r="4" fill="currentColor"/></svg></span>
+          <span class="choice-title">Make<span class="arrow-inline">↗</span></span>
+          <span class="choice-desc">Begin with a line. See what happens.</span>
+        </button>
+        <button class="choice" type="button" data-start="feel">
+          <span class="choice-num">03 <span aria-hidden="true">↗</span></span>
+          <span class="choice-icon" aria-hidden="true"><svg viewBox="0 0 120 92"><circle cx="60" cy="46" r="13" fill="currentColor" opacity=".35"/><circle cx="60" cy="46" r="27" fill="none" stroke="currentColor" opacity=".55"/><circle cx="60" cy="46" r="42" fill="none" stroke="currentColor" opacity=".3"/></svg></span>
+          <span class="choice-title">Feel<span class="arrow-inline">↗</span></span>
+          <span class="choice-desc">A quiet space that responds to you.</span>
+        </button>
+      </div>
+      <div class="intro-bottom"><span>NO ACCOUNT REQUIRED</span><span>BEGIN ANYWHERE <span aria-hidden="true">↓</span></span></div>
+    </section>
+
+    <section class="view lab-view" data-view="learn" aria-labelledby="learnTitle" hidden>
+      <div class="page-index"><span>EXPERIENCE / 01</span><span>THE SOUND LABORATORY</span></div>
+      <div class="section-head">
+        <p class="eyebrow">AN EXPLANATION YOU CAN TOUCH</p>
+        <h1 id="learnTitle">Two tones.<br><em>One pulse.</em></h1>
+        <p class="section-intro">Two nearby frequencies can get louder and quieter together. Change one of them to see their rhythms meet.</p>
+      </div>
+      <div class="experiment-box lab-box">
+        <div class="experiment-heading"><span>INTERFERENCE / LIVE STUDY</span><span class="mini-tag" id="beatReadout">3 pulses / sec</span></div>
+        <canvas id="waveCanvas" class="wave-canvas" width="1000" height="410" role="img" aria-label="Schematic combined waveform of two nearby tones. Adjust the frequency control to change the beat pattern."></canvas>
+        <div class="wave-labels"><span>220 Hz <i class="line-a"></i></span><span><span id="freqLabel">223</span> Hz <i class="line-b"></i></span><span>combined <i class="line-c"></i></span></div>
+        <label class="control-label" for="freqSlider"><span>SECOND TONE</span><strong><span id="freqDisplay">223</span> Hz</strong></label>
+        <input id="freqSlider" type="range" min="221" max="228" value="223" step="1" aria-describedby="waveHelp">
+        <p class="lab-help" id="waveHelp">The distance between their frequencies is the beat rate. This drawing represents a short slice of the sound.</p>
+        <div class="experiment-actions"><button class="button-small" id="listenBeats" type="button">Hear the two tones <span aria-hidden="true">♫</span></button><span class="quiet-hint">sound only plays when requested</span></div>
+      </div>
+      <div class="meaning-panel">
+        <div class="meaning-index">A MOMENT OF UNDERSTANDING</div>
+        <p>When the tones are close, their peaks sometimes line up and sometimes cancel. The combined sound seems to swell and fade.</p>
+        <button type="button" id="revealRule" class="inline-link">What determines the pulse rate? <span aria-hidden="true">↗</span></button>
+        <div id="ruleText" class="revealed-rule" hidden><strong>Beat frequency = |frequency A − frequency B|.</strong> So 220 Hz and 223 Hz produce about three beats per second. <a href="https://openstax.org/books/university-physics-volume-1/pages/17-6-beats" target="_blank" rel="noopener noreferrer">Read the explanation at OpenStax ↗</a></div>
+      </div>
+      <div class="reflection-panel"><label for="learnerNote">What did you notice?</label><textarea id="learnerNote" rows="2" placeholder="Write a thought, if you want."></textarea><button class="inline-link" type="button" id="saveLearning">Keep this thought <span aria-hidden="true">↗</span></button><span class="saved-feedback" id="learningSaved" role="status"></span></div>
+      <div class="next-row"><div><span class="next-caption">ALSO IN YOUR ORBIT</span><p>What does a color look like in two different rooms?</p></div><button class="primary-cta" type="button" data-rec="perception">Discover another <span aria-hidden="true">↗</span></button></div>
+      <div class="alternate-path"><button type="button" data-rec="create">Try making something</button><button type="button" data-go="recap">Finish for now</button></div>
+    </section>
+
+    <section class="view lab-view" data-view="perception" aria-labelledby="perceptionTitle" hidden>
+      <div class="page-index"><span>EXPERIENCE / 02</span><span>THE COLOR ROOM</span></div>
+      <div class="section-head"><p class="eyebrow">A SMALL STUDY IN PERCEPTION</p><h1 id="perceptionTitle">The same color.<br><em>Two different rooms.</em></h1><p class="section-intro">Context can change how a color appears. Look at the two squares. What do you think?</p></div>
+      <div class="perception-plate"><div class="color-room room-left"><div class="inner-color" aria-label="Center color, same on each side"></div></div><div class="color-room room-right"><div class="inner-color" aria-label="Center color, same on each side"></div></div></div>
+      <div class="perception-controls"><button class="button-small" id="toggleRooms" type="button">Change the surroundings <span aria-hidden="true">↗</span></button><button class="inline-link" id="colorAnswer" type="button">Reveal the colors</button></div>
+      <p class="lab-help" id="colorReveal" role="status">The two center squares have exactly the same RGB color. Their surrounding fields are different.</p>
+      <div class="next-row"><div><span class="next-caption">RECOMMENDED FROM HERE</span><p>Make something of your own.</p></div><button class="primary-cta" type="button" data-rec="create">Open a canvas <span aria-hidden="true">↗</span></button></div>
+      <div class="alternate-path"><button type="button" data-rec="feel">Something more immersive</button><button type="button" data-go="recap">Finish for now</button></div>
+    </section>
+
+    <section class="view lab-view" data-view="create" aria-labelledby="createTitle" hidden>
+      <div class="page-index"><span>EXPERIENCE / 03</span><span>THE STUDIO</span></div>
+      <div class="section-head"><p class="eyebrow">A BLANK SPACE</p><h1 id="createTitle">Begin with<br><em>a gesture.</em></h1><p class="section-intro">Draw slowly or quickly. There is no example to copy and no correct result.</p></div>
+      <div class="experiment-box sketch-box"><div class="experiment-heading"><span>YOUR CANVAS / UNSAVED</span><span class="mini-tag" id="strokeReadout">0 gestures</span></div><canvas id="drawCanvas" width="1000" height="530" aria-label="Drawing canvas. Drag with a pointer or finger to draw lines." tabindex="0"></canvas>
+        <div class="draw-actions"><div class="draw-left"><button type="button" class="button-small" id="clearDraw">Clear</button><button type="button" class="button-small" id="downloadDraw">Save image <span aria-hidden="true">↓</span></button></div><div class="draw-right"><button class="accent-button" type="button" id="autoVariant">See a variation <span aria-hidden="true">↗</span></button></div></div>
+      </div>
+      <p class="lab-help">The image you save belongs to you. It is generated in your browser. Nothing is uploaded.</p>
+      <div class="meaning-panel"><div class="meaning-index">AN OPEN QUESTION</div><p>How much of a work must you make yourself before it feels like yours?</p></div>
+      <div class="next-row"><div><span class="next-caption">FOR A CHANGE OF PACE</span><p>An experience that asks nothing of you.</p></div><button class="primary-cta" type="button" data-rec="feel">Enter a quiet space <span aria-hidden="true">↗</span></button></div>
+      <div class="alternate-path"><button type="button" data-rec="learn">Return to the wave study</button><button type="button" data-go="recap">Finish for now</button></div>
+    </section>
+
+    <section class="view pleasure-view" data-view="feel" aria-labelledby="feelTitle" hidden>
+      <div class="page-index dark-index"><span>EXPERIENCE / 04</span><span>THE SENSORY ROOM</span></div>
+      <div class="pleasure-intro"><p class="eyebrow">NOTHING TO SOLVE</p><h1 id="feelTitle">A moment<br><em>without a task.</em></h1><p>Move your pointer, touch the field, or simply watch. Sound is optional.</p></div>
+      <div id="pleasureField" class="pleasure-field" role="group" aria-label="Interactive sensory field"><canvas id="pleasureCanvas" width="1200" height="720" role="img" aria-label="Slow, luminous shapes and ripples respond to touch or pointer movement."></canvas><button id="fieldTap" type="button" class="field-tap" aria-label="Create a gentle ripple and tone">touch here <span aria-hidden="true">＋</span></button></div>
+      <div class="pleasure-tools"><button type="button" id="soundToggle" class="sound-button" aria-pressed="false">sound off <span aria-hidden="true">◌</span></button><span>nothing to complete</span><span id="pulseCount">0 touches</span></div>
+      <div class="pleasure-bottom"><div><span class="next-caption">WHEN YOU FEEL READY</span><p>There's always something else worth a look.</p></div><button type="button" class="light-cta" data-rec="perception">Find something else <span aria-hidden="true">↗</span></button></div>
+      <div class="alternate-path alternate-dark"><button type="button" data-rec="create">Open the studio</button><button type="button" data-go="recap">Leave this session</button></div>
+    </section>
+
+    <section class="view recap-view" data-view="recap" aria-labelledby="recapTitle" hidden>
+      <div class="page-index"><span>YOUR SESSION / COMPLETE</span><span>ALL SAVED HERE, FOR THIS VISIT ONLY</span></div>
+      <div class="recap-header"><p class="eyebrow">A GOOD USE OF YOUR TIME</p><h1 id="recapTitle">Look how far<br><em>you've come.</em></h1><p class="recap-text">Here is what the interface knows about your afternoon.</p></div>
+      <div class="recap-stat"><span>YOUR PROGRESS</span><strong id="finalProgress">0%</strong><div class="bar-track"><div id="finalBar" class="bar-fill"></div></div><p>Calculated from activity within this site.</p></div>
+      <div class="recap-comparison"><div class="recap-column"><span class="column-eyebrow">WHAT WE RECORDED</span><div class="record-row"><span>Things opened</span><strong id="finalViews">0</strong></div><div class="record-row"><span>Recommendations followed</span><strong id="finalRecs">0</strong></div><div class="record-row"><span>Interactions</span><strong id="finalActions">0</strong></div><div class="record-row"><span>Time here</span><strong id="finalTime">0:00</strong></div><div class="record-row"><span>Images saved</span><strong id="finalSaves">0</strong></div></div><div class="recap-column unknown"><span class="column-eyebrow">WHAT WE DIDN'T MEASURE</span><p id="originalAim">What brought you here</p><div class="unknown-line">Understanding <span>—</span></div><div class="unknown-line">Satisfaction <span>—</span></div><div class="unknown-line">Meaning <span>—</span></div><p class="subtle-copy">Those are harder to count.</p></div></div>
+      <div class="reflection-panel final-reflection"><label for="finalThought">Did you get what you came for?</label><textarea id="finalThought" rows="2" placeholder="For your eyes only. This won't change the score."></textarea><span class="quiet-hint">Your answer stays in this browser and disappears when you leave.</span></div>
+      <div class="recap-actions"><button class="primary-cta" type="button" id="recapContinue">One more interesting thing <span aria-hidden="true">↗</span></button><button class="outline-cta" type="button" id="resetAll">Begin again</button><button class="text-cta" data-go="notes" type="button">Read how this works</button></div>
+    </section>
+
+    <section class="view notes-view" data-view="notes" aria-labelledby="notesTitle" hidden>
+      <div class="page-index"><span>OUTSIDE THE EXPERIENCE</span><span>ABOUT THIS WEBTEXT</span></div>
+      <div class="notes-header"><p class="eyebrow">A NOTE FOR THE READER</p><h1 id="notesTitle">What does it mean<br>to <em>make progress?</em></h1><p>This fictional platform is an argument about design, measurement, and the attention economy.</p></div>
+      <article class="notes-article">
+      <h2>The proposition</h2><p>We come to digital environments with purposes that don't always fit into numbers: to understand, to make something worth keeping, to spend time well. The interface offers genuinely useful experiences. But its visible definition of progress is generated from what is easiest to record: opens, gestures, recommendations followed, time spent, and outputs. Those activities may accompany learning or satisfaction; they are not the same things.</p>
+      <p>The interface becomes more insistent as visitors use it. The progress display grows while the original intention recedes. This is not an empirical experiment about individual psychology. It is a deliberately constructed example of how design can privilege a measurable proxy for a human purpose.</p>
+      <h2>Why this form?</h2><p>The site starts like a quiet editorial space: large type, clear choices, little instrumentation. As participation accumulates, navigation, recommendations, and a score occupy more space. Contrast, scale, repetition, and hierarchy are not illustrations of the argument; they enact it. The working wave demonstration, color study, drawing canvas, and responsive sensory field give visitors actual reasons to stay, which matters: benefits and commercial incentives can coexist.</p>
+      <h2>In conversation with</h2>
+      <ul class="source-list">
+        <li><strong>C. Thi Nguyen, “How Twitter Gamifies Communication” (2021).</strong> Nguyen argues that social media's quantification of communication can replace its richer values with game-like measures of success. <a href="https://academic.oup.com/book/39388/chapter-abstract/339074130" target="_blank" rel="noopener noreferrer">Oxford University Press ↗</a></li>
+        <li><strong>James Williams, <em>Stand Out of Our Light</em> (2018).</strong> Williams distinguishes immediate attention from the capacities needed to pursue higher goals and determine one's values. <a href="https://www.cambridge.org/core/books/stand-out-of-our-light/3F8D7BA2C0FE3A7126A4D9B73A89415D" target="_blank" rel="noopener noreferrer">Cambridge University Press ↗</a></li>
+        <li><strong>Marshall McLuhan and Quentin Fiore, <em>The Medium Is the Massage</em> (1967).</strong> The medium's form shapes what is perceived and possible, not just the message written within it.</li>
+        <li><strong>Garr Reynolds, <em>Presentation Zen</em>, 2nd ed., chapter 6 (2012).</strong> Signal-to-noise, contrast, repetition, alignment, proximity, and empty space guide the site's visual hierarchy.</li>
+        <li><strong>Molly Fischer, “The Tyranny of the Terrazzo” (2020).</strong> Commercially standardized aesthetics are a useful way to think about the reassuring, tasteful design of digital platforms.</li>
+        <li><strong>Physics demonstration.</strong> The wave experiment uses the physical relationship between beat frequency and the difference between two nearby frequencies. <a href="https://openstax.org/books/university-physics-volume-1/pages/17-6-beats" target="_blank" rel="noopener noreferrer">OpenStax ↗</a></li>
+      </ul>
+      <h2>What the numbers mean</h2><p>“Progress” is a fictional score, calculated from site actions. It does not measure mastery, wellbeing, aesthetic achievement, or intention. No personal data is sent anywhere: this website uses no accounts, cookies, analytics, backend, or external code libraries. Session state exists only while this page is open, and sound requires your permission.</p>
+      <p>The work also acknowledges a limitation: learning and art often benefit from repetition, and continued engagement isn't necessarily harmful. The argument is about the power to decide which outcomes deserve to count.</p>
+      </article>
+      <div class="notes-footer"><button type="button" class="primary-cta" data-go="home">Return to the beginning <span aria-hidden="true">↗</span></button><button type="button" class="outline-cta" data-go="recap">Your session</button></div>
+    </section>
+  </main>
+  <aside class="engagement-panel" id="engagementPanel" aria-label="Your activity" hidden>
+    <div class="panel-top"><span>GOOD HOURS</span><span>YOUR AFTERNOON</span></div>
+    <div class="engagement-value"><div class="activity-prelude" id="scorePrelude">You're making progress.</div><strong id="sideScore">0<span>%</span></strong><div class="activity-bar"><div id="scoreBar" class="activity-fill"></div></div><p>of today's progress</p></div>
+    <div class="panel-stats"><span><b id="sideViewed">0</b> things explored</span><span><b id="sideFollowing">0</b> next steps taken</span></div>
+    <div class="panel-rec"><span>RECOMMENDED NEXT</span><h3 id="sideRecTitle">Something worth seeing.</h3><button type="button" id="sideRecButton" class="panel-rec-button">Take a look <span aria-hidden="true">↗</span></button></div>
+    <button class="panel-end" type="button" data-go="recap">Finish your session</button>
+  </aside>
+</div>
+<footer class="site-footer"><span>GOOD HOURS — AN INTERACTIVE WEBTEXT</span><span>NO TRACKING • NO ACCOUNT • YOUR BROWSER ONLY</span><button type="button" data-go="notes">How it works ↗</button></footer>
+<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+<script>
+/* GOOD HOURS — a self-contained interactive webtext.
+   No requests, cookies, analytics, external scripts, or persistent storage. */
+(() => {
+'use strict';
+const $ = (s,root=document) => root.querySelector(s);
+const $$ = (s,root=document) => [...root.querySelectorAll(s)];
+const views = ['home','learn','perception','create','feel','recap','notes'];
+const aims = {
+  learn:'Understand why two tones make a pulse.',
+  create:'Make something of your own.',
+  feel:'Take a moment for yourself.'
+};
+const recommendations = {
+  home:['learn','A surprising rhythm'],
+  learn:['perception','A small shift of perception'],
+  perception:['create','Something you could make'],
+  create:['feel','A quiet place to explore'],
+  feel:['perception','Something else to notice'],
+  recap:['learn','Two tones, one pulse']
+};
+const state = {
+  startedAt:Date.now(), initialAim:null, current:'home', points:0,
+  opens:0, recommendations:0, actions:0, savedImages:0,
+  savedThought:'', opened:[], heardWave:false, autoVariations:0, touches:0
+};
+const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let toastTimer=0, soundEnabled=false, audioCtx=null;
+const safeView=v=>views.includes(v)?v:'home';
+const score=()=>Math.min(99,Math.max(0,Math.round(state.points)));
+const timeString=()=>{
+  const seconds=Math.max(0,Math.floor((Date.now()-state.startedAt)/1000));
+  return Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
+};
+function toast(text){
+ const n=$('#toast'); if(!n)return;
+ n.textContent=text;n.classList.add('is-visible');
+ clearTimeout(toastTimer);toastTimer=setTimeout(()=>n.classList.remove('is-visible'),2600);
+}
+function addAction(points=0){state.actions++;state.points+=points;refreshProgress()}
+function refreshProgress(){
+ const n=score(); $('#sessionCount').textContent=state.opens?String(state.opens):'';
+ $('#sideScore').innerHTML=n+'<span>%</span>';$('#scoreBar').style.width=n+'%';
+ $('#sideViewed').textContent=state.opens;$('#sideFollowing').textContent=state.recommendations;
+ $('#headerCenter').textContent=state.opens?'something good, in progress':'a little time for something good';
+ const show=n>=32 && !['home','recap','notes'].includes(state.current);
+ $('#siteShell').classList.toggle('advanced',show);
+ $('#siteHeader').classList.toggle('is-engaged',n>=32);
+ $('#engagementPanel').hidden=!show;
+ $('#scorePrelude').textContent=n>=75?'You are doing wonderfully.':'You’re making progress.';
+ const rec=recommendations[state.current]||recommendations.learn;
+ $('#sideRecTitle').textContent=rec[1];$('#sideRecButton').dataset.rec=rec[0];
+ if(state.current==='recap')renderRecap();
+}
+function navigate(to,{recommended=false,track=true,replace=false}={}){
+ to=safeView(to);
+ if(state.current!==to){
+   if(recommended)state.recommendations++;
+   if(track && !['home','notes','recap'].includes(to)){
+     state.opens++;
+     state.points+=recommended?15:9;
+     state.opened.push(to);
+   }
+ }
+ state.current=to;
+ $$('.view').forEach(el=>{
+   const active=el.dataset.view===to;
+   el.hidden=!active;el.classList.toggle('is-active',active);
+ });
+ if(replace)history.replaceState({view:to},'',`#${to}`);
+ else if(location.hash!==`#${to}`)history.pushState({view:to},'',`#${to}`);
+ refreshProgress();
+ if(to==='learn')requestAnimationFrame(drawWaves);
+ if(to==='create')requestAnimationFrame(drawSketch);
+ if(to==='feel')requestAnimationFrame(drawPleasure);
+ if(to==='recap')renderRecap();
+ window.scrollTo({top:0,behavior:'instant'});
+ const heading=$(`[data-view="${to}"] h1`);
+ if(heading){heading.setAttribute('tabindex','-1');heading.focus({preventScroll:true})}
+}
+function start(mode){
+ if(!state.initialAim){state.initialAim=aims[mode]||aims.learn;state.startedAt=Date.now()}
+ navigate(mode);
+}
+document.addEventListener('click',e=>{
+ const startBtn=e.target.closest('[data-start]');if(startBtn){start(startBtn.dataset.start);return}
+ const rec=e.target.closest('[data-rec]');if(rec){navigate(rec.dataset.rec,{recommended:true});return}
+ const go=e.target.closest('[data-go]');if(go){navigate(go.dataset.go,{track:go.dataset.go!=='home'});return}
+});
+$('#homeLink').addEventListener('click',()=>navigate('home',{track:false}));
+$('#sessionNav').addEventListener('click',()=>navigate('recap',{track:false}));
+$('#sideRecButton').addEventListener('click',()=>navigate($('#sideRecButton').dataset.rec,{recommended:true}));
+$('#resetAll').addEventListener('click',()=>location.reload());
+$('#recapContinue').addEventListener('click',()=>navigate('perception',{recommended:true}));
+window.addEventListener('popstate',()=>navigate(safeView(location.hash.slice(1)),{track:false,replace:true}));
+
+/* Experiment 01: two frequencies. Canvas contains an actual 0.72 second waveform. */
+const wave=$('#waveCanvas'),wctx=wave.getContext('2d');
+let freq2=223;
+function canvasPixels(canvas){
+ const rect=canvas.getBoundingClientRect();
+ const dpr=Math.min(2,window.devicePixelRatio||1);
+ const w=Math.max(1,Math.round(rect.width*dpr)),h=Math.max(1,Math.round(rect.height*dpr));
+ if(canvas.width!==w || canvas.height!==h){canvas.width=w;canvas.height=h}
+ const ctx=canvas.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);
+ return {w:rect.width,h:rect.height,ctx};
+}
+function drawWaves(){
+ if(state.current!=='learn')return;
+ const {w,h,ctx}=canvasPixels(wave);ctx.clearRect(0,0,w,h);
+ ctx.strokeStyle='rgba(72,104,78,.13)';ctx.lineWidth=1;
+ for(let i=0;i<=8;i++){const y=(h/8)*i;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}
+ for(let i=0;i<=14;i++){const x=(w/14)*i;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()}
+ ctx.fillStyle='#69806d';ctx.font='10px Helvetica,Arial,sans-serif';ctx.fillText('INDIVIDUAL TONES',14,20);ctx.fillText('COMBINED SOUND',14,h*.56);
+ const plot=(fn,color,mid,amp,lw)=>{
+  ctx.strokeStyle=color;ctx.lineWidth=lw;ctx.beginPath();
+  const n=Math.max(600,Math.round(w*2));
+  for(let i=0;i<=n;i++){
+   const x=(i/n)*w, t=(i/n)*.72,y=mid-fn(t)*amp;
+   if(!i)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+  }ctx.stroke();
+ };
+ plot(t=>Math.sin(2*Math.PI*220*t),'rgba(64,113,75,.40)',h*.3,h*.14,1.1);
+ plot(t=>Math.sin(2*Math.PI*freq2*t),'rgba(176,141,92,.37)',h*.3,h*.14,1.1);
+ plot(t=>(Math.sin(2*Math.PI*220*t)+Math.sin(2*Math.PI*freq2*t))*.5,'rgba(31,53,37,.88)',h*.77,h*.20,1.55);
+ // The changing envelope is the measurable beat structure.
+ ctx.lineWidth=1.4;ctx.strokeStyle='rgba(74,111,78,.5)';ctx.setLineDash([5,6]);ctx.beginPath();
+ for(let i=0;i<=w;i+=2){let t=i/w*.72,mod=Math.abs(Math.cos(Math.PI*(freq2-220)*t));
+  if(i===0)ctx.moveTo(i,h*.77-h*.2*mod);else ctx.lineTo(i,h*.77-h*.2*mod);
+ }ctx.stroke();ctx.setLineDash([]);
+}
+const freqSlider=$('#freqSlider');
+freqSlider.addEventListener('input',()=>{
+ freq2=Number(freqSlider.value);
+ $('#freqDisplay').textContent=freq2;$('#freqLabel').textContent=freq2;
+ $('#beatReadout').textContent=Math.abs(freq2-220)+' '+(freq2===221?'pulse':'pulses')+' / sec';drawWaves();
+});
+freqSlider.addEventListener('change',()=>addAction(4));
+$('#revealRule').addEventListener('click',()=>{
+ $('#ruleText').hidden=!$('#ruleText').hidden;
+ if(!$('#ruleText').hidden){addAction(2);toast('A relationship worth keeping.');}
+});
+$('#saveLearning').addEventListener('click',()=>{
+ const value=$('#learnerNote').value.trim();state.savedThought=value;
+ $('#learningSaved').textContent=value?'Kept for this session.':'No note needed.';
+ // Deliberately does not award points for actual comprehension.
+});
+function getAudio(){
+ const Constructor=window.AudioContext||window.webkitAudioContext;if(!Constructor)return null;
+ if(!audioCtx)audioCtx=new Constructor();if(audioCtx.state==='suspended')audioCtx.resume();return audioCtx;
+}
+function soundTwoTones(){
+ const c=getAudio();if(!c){toast('Sound is not available in this browser.');return}
+ const start=c.currentTime+0.05,stop=start+2.7;
+ const master=c.createGain();master.gain.setValueAtTime(0,start);master.gain.linearRampToValueAtTime(.085,start+.16);master.gain.setValueAtTime(.085,stop-.3);master.gain.linearRampToValueAtTime(0,stop);master.connect(c.destination);
+ [220,freq2].forEach(f=>{const o=c.createOscillator();o.type='sine';o.frequency.value=f;o.connect(master);o.start(start);o.stop(stop+.05)});
+ addAction(2);toast('Listen for the slow swelling and fading.');
+}
+$('#listenBeats').addEventListener('click',soundTwoTones);
+
+/* Experiment 02: color-context illusion. */
+$('#toggleRooms').addEventListener('click',()=>{
+ $('.perception-plate').classList.toggle('alternate');addAction(5);
+});
+$('#colorAnswer').addEventListener('click',()=>{
+ $('#colorReveal').classList.add('revealed');addAction(2);
+});
+
+/* Experiment 03: mark-making; all marks are browser-local. */
+const drawCanvas=$('#drawCanvas');let strokes=[],currentStroke=null;
+function coordOn(canvas,event){const rect=canvas.getBoundingClientRect();return {x:Math.max(0,Math.min(1,(event.clientX-rect.left)/rect.width)),y:Math.max(0,Math.min(1,(event.clientY-rect.top)/rect.height))}}
+function drawSketch(){
+ if(state.current!=='create')return;
+ const {w,h,ctx}=canvasPixels(drawCanvas);ctx.clearRect(0,0,w,h);
+ ctx.strokeStyle='rgba(102,131,109,.09)';ctx.lineWidth=.8;
+ for(let i=0;i<12;i++){ctx.beginPath();ctx.moveTo(w*i/12,0);ctx.lineTo(w*i/12,h);ctx.stroke()}
+ for(let i=0;i<7;i++){ctx.beginPath();ctx.moveTo(0,h*i/7);ctx.lineTo(w,h*i/7);ctx.stroke()}
+ strokes.forEach((stroke,index)=>{
+  if(!stroke.points.length)return;let points=stroke.points;
+  ctx.beginPath();ctx.strokeStyle=stroke.auto?'rgba(105,147,111,.58)':'#315747';ctx.lineWidth=stroke.auto?1.7:2.5;ctx.lineCap='round';ctx.lineJoin='round';
+  ctx.moveTo(points[0].x*w,points[0].y*h);
+  if(points.length===1){ctx.lineTo(points[0].x*w+.1,points[0].y*h+.1)}
+  for(let i=1;i<points.length-1;i++){const mid={x:(points[i].x+points[i+1].x)/2*w,y:(points[i].y+points[i+1].y)/2*h};ctx.quadraticCurveTo(points[i].x*w,points[i].y*h,mid.x,mid.y)}
+  if(points.length>1){const p=points.at(-1);ctx.lineTo(p.x*w,p.y*h)}ctx.stroke();
+ });
+ $('#strokeReadout').textContent=strokes.filter(s=>!s.auto).length+' '+(strokes.filter(s=>!s.auto).length===1?'gesture':'gestures');
+}
+drawCanvas.addEventListener('pointerdown',e=>{
+ if(e.pointerType==='mouse'&&e.button!==0)return;
+ e.preventDefault();drawCanvas.setPointerCapture(e.pointerId);
+ currentStroke={auto:false,points:[coordOn(drawCanvas,e)]};strokes.push(currentStroke);drawSketch();
+});
+drawCanvas.addEventListener('pointermove',e=>{
+ if(!currentStroke)return;const p=coordOn(drawCanvas,e);
+ if(Math.abs(p.x-currentStroke.points.at(-1).x)+Math.abs(p.y-currentStroke.points.at(-1).y)<.002)return;
+ currentStroke.points.push(p);drawSketch();
+});
+function finishDraw(){if(!currentStroke)return;currentStroke=null;addAction(2);drawSketch()}
+drawCanvas.addEventListener('pointerup',finishDraw);drawCanvas.addEventListener('pointercancel',finishDraw);drawCanvas.addEventListener('lostpointercapture',finishDraw);
+drawCanvas.addEventListener('keydown',e=>{
+ if(e.key==='Enter'||e.key===' '){e.preventDefault();const p={x:Math.random()*.8+.1,y:Math.random()*.8+.1};strokes.push({auto:false,points:[p,{x:Math.min(1,p.x+.025),y:p.y+.025}]});addAction(2);drawSketch();toast('A mark was added.')}});
+$('#clearDraw').addEventListener('click',()=>{strokes=[];drawSketch();toast('Blank again.');});
+let variantIndex=0;
+function makeVariation(){
+ variantIndex++;
+ const manual=strokes.filter(s=>!s.auto),pivot=manual.length?manual.at(-1).points[Math.floor(manual.at(-1).points.length/2)]:{x:.48,y:.5};
+ // A deterministic, repeatable graphic variation influenced by the drawn line's center.
+ const points=[];const twist=variantIndex*.88;
+ for(let i=0;i<125;i++){
+  const a=(i/124)*Math.PI*(2.4+variantIndex*.45)+twist;
+  const r=.02+(i/124)*.31;
+  points.push({x:Math.max(.03,Math.min(.97,pivot.x+Math.cos(a)*r)),y:Math.max(.03,Math.min(.97,pivot.y+Math.sin(a)*r*.77))});
+ }
+ strokes.push({auto:true,points});state.autoVariations++;addAction(12);drawSketch();toast('Another version is ready.');
+}
+$('#autoVariant').addEventListener('click',makeVariation);
+$('#downloadDraw').addEventListener('click',()=>{
+ if(!strokes.length){toast('Make a mark before saving your image.');return}
+ const a=document.createElement('a');a.download='good-hours-drawing.png';a.href=drawCanvas.toDataURL('image/png');
+ document.body.append(a);a.click();a.remove();state.savedImages++;addAction(1);toast('Image saved to your device.');
+});
+
+/* Experiment 04: an original, opt-in sensory field using canvas and Web Audio. */
+const pleasureCanvas=$('#pleasureCanvas');let movement={x:.5,y:.5},pulses=[],pleasureFrame=null;
+function addPulse(nx=.5,ny=.5){
+ pulses.push({x:nx,y:ny,time:performance.now(),seed:Math.random()});
+ if(pulses.length>20)pulses.shift();state.touches++;$('#pulseCount').textContent=state.touches+' '+(state.touches===1?'touch':'touches');
+ addAction(2);if(soundEnabled)playBell(nx);drawPleasure();
+}
+function playBell(x){
+ const c=getAudio();if(!c)return;
+ const now=c.currentTime;const f=174.61*(1+Math.round(x*5)/5);
+ const master=c.createGain();master.gain.setValueAtTime(0,now);master.gain.linearRampToValueAtTime(.028,now+.035);master.gain.exponentialRampToValueAtTime(.0001,now+1.9);master.connect(c.destination);
+ [1,1.503,2.01].forEach((harm,index)=>{let osc=c.createOscillator();osc.type='sine';osc.frequency.setValueAtTime(f*harm,now);const g=c.createGain();g.gain.value=1/(index+1.9);osc.connect(g);g.connect(master);osc.start(now);osc.stop(now+2)});
+}
+function drawPleasure(time=performance.now()){
+ if(pleasureFrame!==null){cancelAnimationFrame(pleasureFrame);pleasureFrame=null;}
+ if(state.current!=='feel')return;
+ const {w,h,ctx}=canvasPixels(pleasureCanvas);
+ const t=reduceMotion?0:time/1800;
+ ctx.clearRect(0,0,w,h);
+ ctx.fillStyle='#111e17';ctx.fillRect(0,0,w,h);
+ const centers=[
+  [w*(.49+.06*Math.sin(t*.39)),h*(.50+.1*Math.cos(t*.21)),Math.min(w,h)*.34],
+  [w*(.51+.13*Math.cos(t*.23)),h*(.49+.09*Math.sin(t*.32)),Math.min(w,h)*.27],
+  [w*movement.x,h*movement.y,Math.min(w,h)*.2]
+ ];
+ centers.forEach(([x,y,r],i)=>{
+  let g=ctx.createRadialGradient(x,y,0,x,y,r*2.2);
+  let colors=i===2?['rgba(188,243,195,.16)','rgba(113,170,119,.04)','rgba(8,21,13,0)']:i===1?['rgba(159,213,168,.20)','rgba(79,139,92,.10)','rgba(6,16,10,0)']:['rgba(203,250,211,.22)','rgba(125,173,132,.07)','rgba(3,17,10,0)'];
+  g.addColorStop(0,colors[0]);g.addColorStop(.5,colors[1]);g.addColorStop(1,colors[2]);ctx.fillStyle=g;ctx.fillRect(x-r*2.2,y-r*2.2,r*4.4,r*4.4);
+ });
+ pulses=pulses.filter(p=>time-p.time<2400);
+ pulses.forEach(p=>{
+  const age=Math.max(0,Math.min(1,(time-p.time)/2400));
+  const r=(age*.46+.04)*Math.min(w,h);
+  ctx.beginPath();ctx.ellipse(w*p.x,h*p.y,r,r,.05,0,Math.PI*2);
+  ctx.lineWidth=1.3;ctx.strokeStyle=`rgba(211,249,212,${(1-age)*.3})`;ctx.stroke();
+ });
+ if(!reduceMotion && document.visibilityState==='visible')pleasureFrame=requestAnimationFrame(drawPleasure);
+}
+const field=$('#pleasureField');
+field.addEventListener('pointermove',e=>{
+ const rect=field.getBoundingClientRect();movement.x=Math.max(0,Math.min(1,(e.clientX-rect.left)/rect.width));movement.y=Math.max(0,Math.min(1,(e.clientY-rect.top)/rect.height));
+ if(reduceMotion)drawPleasure();
+});
+field.addEventListener('pointerdown',e=>{
+ if(e.target.closest('#fieldTap'))return;
+ const r=field.getBoundingClientRect();addPulse((e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height);
+});
+$('#fieldTap').addEventListener('click',()=>addPulse(.5,.5));
+$('#soundToggle').addEventListener('click',()=>{
+ soundEnabled=!soundEnabled;
+ $('#soundToggle').setAttribute('aria-pressed',String(soundEnabled));
+ $('#soundToggle').innerHTML=soundEnabled?'sound on <span aria-hidden="true">◉</span>':'sound off <span aria-hidden="true">◌</span>';
+ if(soundEnabled){let c=getAudio();if(!c){soundEnabled=false;$('#soundToggle').setAttribute('aria-pressed','false');toast('Sound isn’t supported by this browser.');return}playBell(.5)}
+ else toast('Sound off.');
+});
+
+/* What the platform can and can't know. */
+function renderRecap(){
+ $('#finalProgress').textContent=score()+'%';$('#finalBar').style.width=score()+'%';
+ $('#finalViews').textContent=state.opens;
+ $('#finalRecs').textContent=state.recommendations;
+ $('#finalActions').textContent=state.actions;
+ $('#finalTime').textContent=timeString();
+ $('#finalSaves').textContent=state.savedImages;
+ $('#originalAim').textContent=state.initialAim||'You haven’t chosen an activity yet.';
+}
+$('#finalThought').addEventListener('input',()=>{});
+window.addEventListener('resize',()=>{
+ if(state.current==='learn')drawWaves();
+ if(state.current==='create')drawSketch();
+ if(state.current==='feel'&&reduceMotion)drawPleasure();
+});
+window.addEventListener('beforeunload',()=>{try{if(audioCtx)audioCtx.close()}catch(_){}});
+window.setInterval(()=>{if(state.current==='recap')renderRecap()},1200);
+
+// Back/forward and linked deep views work without a server.
+const first=safeView(location.hash.slice(1));
+if(first!=='home'&&first!=='notes'&&first!=='recap')state.initialAim=aims[first]||'Explore something new.';
+navigate(first,{track:first!=='home',replace:true});
+})();
+
+</script>
+</body></html>

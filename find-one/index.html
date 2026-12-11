@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ed">
+  <meta name="description" content="Find One is a small music discovery experiment about how a website defines progress.">
+  <title>Find One — music discovery</title>
+  <style>
+  /* PALETTE: quiet, warm, ordinary; lime only draws attention to the next recommendation. */
+  :root { --paper:#f5f3ed; --white:#fffefb; --ink:#242620; --muted:#666a61; --line:#d6d8ce; --soft:#eaece4; --accent:#dce88b; --accent-ink:#2c3929; }
+  * {box-sizing:border-box} html {scroll-behavior:smooth} body {margin:0; background:var(--paper); color:var(--ink); font-family:Arial,Helvetica,sans-serif; font-size:16px; line-height:1.5}
+  button, a { -webkit-tap-highlight-color:transparent } button {font:inherit;cursor:pointer} a {color:inherit} button:focus-visible,a:focus-visible {outline:3px solid #69844e;outline-offset:3px}
+  .skip {position:absolute;left:-9999px;top:0;background:#fff;padding:12px}.skip:focus{left:12px;z-index:20}
+  .shell{width:min(100% - 40px,760px);margin:0 auto;min-height:100svh;display:flex;flex-direction:column}
+  .mast{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:25px 0 20px;border-bottom:1px solid var(--line)}
+  .wordmark{font-size:17px;font-weight:800;letter-spacing:-.035em;text-decoration:none}.subhead{font-size:12px;color:var(--muted)}
+  .mast-right{font-size:13px;color:var(--muted);text-align:right}.mast-right strong{display:block;color:var(--ink);font-size:16px}
+  main{flex:1;padding:64px 0 65px} .eyebrow{text-transform:uppercase;letter-spacing:.13em;font-size:11px;font-weight:700;color:var(--muted);margin:0 0 18px}
+  h1{font-size:clamp(38px,7.2vw,62px);font-weight:600;letter-spacing:-.055em;line-height:1.06;margin:0 0 19px;max-width:620px}h2{font-size:clamp(32px,5.5vw,49px);font-weight:600;letter-spacing:-.045em;line-height:1.1;margin:0 0 11px}
+  p{margin:0 0 16px}.intro{font-size:18px;color:var(--muted);max-width:540px;margin-bottom:36px}
+  .moods{display:grid;gap:9px}.mood{width:100%;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--white);border:1px solid var(--line);border-radius:4px;padding:17px 20px;min-height:60px;color:var(--ink);font-size:16px}.mood:hover{border-color:#78836c;background:#fafbf7}.arrow{font-size:21px;font-weight:300;color:#6d7666}
+  .note{font-size:12px;color:var(--muted);margin-top:24px;max-width:560px}
+  .song-card{border:1px solid var(--line);background:var(--white);padding:32px;border-radius:4px}
+  .song-head{display:flex;gap:20px;align-items:start;justify-content:space-between;margin-bottom:26px}.song-tag{text-transform:uppercase;font-size:11px;letter-spacing:.12em;color:var(--muted);font-weight:700}.serial{color:var(--muted);font-size:12px;white-space:nowrap}
+  .artist{color:var(--muted);font-size:20px;margin:0 0 18px}.descriptor{font-size:14px;color:var(--muted);max-width:510px;margin-bottom:27px}
+  .listen{display:inline-flex;align-items:center;gap:10px;border:1px solid #8d9986;border-radius:3px;padding:12px 16px;text-decoration:none;font-weight:700;font-size:14px;background:var(--white)}.listen:hover{background:var(--soft)}
+  .listen-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.small-link{color:var(--muted);font-size:12px}.music-meta{border-top:1px solid var(--line);margin-top:26px;padding-top:17px;font-size:13px;color:var(--muted)}
+  .under{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap;margin:21px 0 35px}
+  .text-action{border:0;background:transparent;padding:9px 0;color:#465843;text-decoration:underline;text-underline-offset:3px;font-size:14px}.text-action:hover{color:var(--ink)}
+  .next-wrap{border-top:1px solid var(--line);padding-top:26px}.next-intro{font-size:13px;color:var(--muted);margin-bottom:12px}
+  .next{border:0;display:flex;width:100%;align-items:center;justify-content:space-between;padding:21px 22px;border-radius:4px;background:#dce88b;color:var(--accent-ink);font-size:20px;font-weight:700;letter-spacing:-.025em}
+  .next:hover{background:#d0e272}.next span:last-child{font-size:24px;font-weight:400}
+  .next.onward{padding:27px 22px;font-size:23px;box-shadow:0 0 0 4px rgba(205,223,133,.26)}
+  .secondary-choices{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:12px;flex-wrap:wrap}
+  .progress{background:var(--soft);padding:15px 18px;border-radius:4px;margin-bottom:29px;display:flex;justify-content:space-between;align-items:center;gap:15px}
+  .progress .number{font-size:28px;line-height:1;font-weight:700;letter-spacing:-.04em}.progress .meta{color:var(--muted);font-size:12px}.progress .label{text-transform:uppercase;font-size:10px;letter-spacing:.12em;font-weight:700}
+  .summary-lead{font-size:18px;color:var(--muted);max-width:550px;margin-bottom:35px}.metrics{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0;margin-bottom:28px;display:flex;gap:40px;align-items:end;flex-wrap:wrap}
+  .primary-number{font-size:clamp(70px,12vw,108px);letter-spacing:-.075em;line-height:.9;font-weight:700}.tiny-label{font-size:12px;color:var(--muted);margin-top:9px}.minor-num{font-size:31px;letter-spacing:-.04em;font-weight:700;line-height:1}
+  .report{background:var(--white);border:1px solid var(--line);padding:23px 26px;margin-bottom:24px}.report p:last-child{margin-bottom:0}.report strong{color:var(--ink)}
+  .saved-list{padding-left:21px;margin:6px 0 0}.saved-list li{margin-bottom:4px}
+  .restart{border:1px solid #adb4a4;border-radius:3px;background:transparent;padding:11px 17px;font-size:14px;cursor:pointer}
+  footer{border-top:1px solid var(--line);padding:18px 0 26px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:12px}
+  footer a{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+  .about{max-width:700px}.about h1{font-size:41px}.about h2{font-size:24px;margin-top:32px}.about p,.about li{font-size:15px;line-height:1.65}.about ul{padding-left:22px}.about a{text-decoration:underline;text-underline-offset:3px}
+  [hidden]{display:none!important}
+  @media (max-width:560px){.shell{width:min(100% - 30px,760px)}main{padding:49px 0 52px}.song-card{padding:22px}.mast{padding:19px 0}.artist{font-size:18px}.mood{padding:15px}.next{font-size:18px}.next.onward{font-size:20px}.metrics{gap:25px}.report{padding:19px}.progress{padding:13px 14px}}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to music</a>
+<div class="shell">
+  <header class="mast">
+    <a class="wordmark" href="#home" id="brand" aria-label="Find One, return to start">find one<span style="color:#879872">.</span></a>
+    <div class="mast-right" id="header-counter"><span>music discovery</span></div>
+  </header>
+  <main id="main" aria-live="polite">
+    <section id="home">
+      <p class="eyebrow">A small music discovery site</p>
+      <h1>Find a song you love.</h1>
+      <p class="intro">What do you feel like listening to?</p>
+      <div class="moods" id="moods">
+        <button class="mood" data-mood="energetic" type="button">Something energetic <span class="arrow" aria-hidden="true">→</span></button>
+        <button class="mood" data-mood="dreamy" type="button">Something dreamy <span class="arrow" aria-hidden="true">→</span></button>
+        <button class="mood" data-mood="melancholy" type="button">Something melancholy <span class="arrow" aria-hidden="true">→</span></button>
+        <button class="mood" data-mood="peaceful" type="button">Something peaceful <span class="arrow" aria-hidden="true">→</span></button>
+        <button class="mood" data-mood="surprise" type="button">Surprise me <span class="arrow" aria-hidden="true">→</span></button>
+      </div>
+      <p class="note">No account. No algorithm that learns your preferences. Six songs chosen by a person.</p>
+    </section>
+    <section id="song-view" hidden>
+      <div id="progress-box" class="progress" hidden><div><div class="label">Your progress</div><div class="meta">songs discovered</div></div><div class="number" id="progress-number">2</div></div>
+      <p class="eyebrow" id="mood-context">For a dreamy mood</p>
+      <div class="song-card">
+        <div class="song-head"><span class="song-tag">Now recommended</span><span class="serial" id="song-number">01 / 06</span></div>
+        <h2 id="song-title">Song</h2><p class="artist" id="song-artist">Artist</p>
+        <p class="descriptor" id="song-thought">A listening note.</p>
+        <div class="listen-row"><a class="listen" id="listen-link" href="#" target="_blank" rel="noopener noreferrer">↗ Open song to listen</a><span class="small-link" id="provider-hint">Opens the artist's music page in a new tab</span></div>
+        <div class="music-meta">The music is hosted by its rights holders or distributors, not by this website. Return to this tab to keep exploring.</div>
+      </div>
+      <div class="under"><button class="text-action" id="save-button" type="button">♡ Save this song</button><button class="text-action" id="one-button" type="button">This is the one. I'm done.</button></div>
+      <div class="next-wrap"><div class="next-intro" id="next-intro">Or see where the collection takes you.</div><button class="next" id="next-button" type="button"><span>Discover another song</span><span aria-hidden="true">→</span></button><div class="secondary-choices"><span class="small-link" id="shown-count">1 song shown</span><button class="text-action" id="end-button" type="button">End session</button></div></div>
+    </section>
+    <section id="summary" hidden>
+      <p class="eyebrow">Your session</p><h1>Here's what we counted.</h1>
+      <p class="summary-lead">You came here to find a song you love. The site kept track of your discoveries.</p>
+      <div class="metrics"><div><div class="primary-number" id="total-discoveries">0</div><div class="tiny-label">songs discovered</div></div><div><div class="minor-num" id="total-nexts">0</div><div class="tiny-label">next-song clicks</div></div><div><div class="minor-num" id="total-opened">0</div><div class="tiny-label">listen links opened*</div></div></div>
+      <div class="report"><p id="first-intention"></p><p id="found-line"></p><p><strong>What we can't measure:</strong> Whether you enjoyed a song, listened all the way through, learned something about an artist, or actually found what you were looking for.</p><p class="small-link">*Opening a listening link is not the same thing as hearing a song.</p></div>
+      <p id="saved-summary"></p>
+      <button class="restart" id="restart-button" type="button">Start a new session ↗</button>
+      <p class="note">This interface calls encountering another song a discovery. Whether it deserves that name is up to you.</p>
+    </section>
+    <section id="about" class="about" hidden>
+      <p class="eyebrow">About this project</p><h1>What counts as progress?</h1>
+      <p>This is a small, fictional music discovery interface built for a writing-and-technology course. The tracks are real, but the platform and its rewards are invented. Its primary number counts songs displayed, not songs loved.</p>
+      <h2>Design decisions</h2>
+      <ul>
+        <li><strong>Five equally sized mood choices:</strong> At the start, the visitor's intention is the dominant element.</li>
+        <li><strong>Warm off-white, dark text, and simple system fonts:</strong> A readable, ordinary record-browsing setting—not a spectacular science-fiction world. The neutral palette lets hierarchy, rather than decorative effects, do the work.</li>
+        <li><strong>One narrow column and generous spacing:</strong> A short reading line and deliberate grouping keep attention on a single song. This follows design principles of contrast, alignment, and proximity.</li>
+        <li><strong>One lime-colored recommendation button:</strong> "Discover another song" is visually louder than "Save" and "I'm done." The asymmetry makes continued browsing seem like the main action.</li>
+        <li><strong>Progress appears after two discoveries:</strong> The site introduces its own definition of success after the visitor has already begun.</li>
+        <li><strong>Simple six-song rotation:</strong> The website does not actually personalize anything. Each mood chooses a starting point, and "Next" moves around the same six tracks.</li>
+        <li><strong>No album artwork or auto-playing media:</strong> This avoids decorative distractions and respects recorded-music rights. Listening links point to existing authorized music pages.</li>
+        <li><strong>A deliberately unequal summary:</strong> The largest number is songs encountered. The act of recognizing a song you love receives no point reward.</li>
+      </ul>
+      <h2>The argument</h2>
+      <p>Interfaces do not simply display our values; they can turn the things that are easiest to count into visible definitions of success. This prototype stages a tension between a listener's personal goal—finding something meaningful—and a platform's preference for continued discovery. It is an illustration, not evidence that any particular streaming company intentionally operates this exact way.</p>
+      <h2>Course conversations</h2>
+      <ul>
+        <li>Marshall McLuhan and Quentin Fiore, <em>The Medium Is the Massage</em> (1967): the form of a medium influences experience, not only its explicit content.</li>
+        <li>C. Thi Nguyen, <em>How Twitter Gamifies Communication</em> (2021): metrics and gamified systems can displace richer goals.</li>
+        <li>James Williams, <em>Stand Out of Our Light</em> (2018): designed attention and the conflict between immediate interaction and deeper intention.</li>
+        <li>Garr Reynolds, <em>Presentation Zen</em>, chapter 6: contrast, alignment, proximity, and visual hierarchy as meaningful choices.</li>
+      </ul>
+      <p>The six songs were selected as a deliberately limited, stylistically varied shelf. Mood labels are subjective prompts, not scientific descriptions of the tracks. Each song title links to an external page where it can be heard.</p>
+      <button id="back-button" class="restart" type="button">← Return to the website</button>
+    </section>
+  </main>
+  <footer><span>find one. / a six-song experiment</span><a href="#about" id="about-link">About the design &amp; sources</a></footer>
+</div>
+<script>
+// CONTENT: every song is selected by the student. All audio stays with the hosting platform.
+const songs = [
+  { title:'Softer', artist:'xaviersobased', kind:'underground rap', mood:'energetic', note:'Listen for the restless momentum and the way the production changes the feel of the vocal.', url:'https://audiomack.com/xaviersobased/song/softer', host:'Audiomack' },
+  { title:'Xtal', artist:'Aphex Twin', kind:'ambient electronic', mood:'dreamy', note:'Listen for the repeating melody, soft vocal fragments, and the atmosphere built through repetition.', url:'https://apollorecords.bandcamp.com/track/xtal', host:'Bandcamp' },
+  { title:'Stratosphere', artist:'Duster', kind:'slowcore', mood:'melancholy', note:'Listen to the space between the sounds, and what happens when you give the song time.', url:'https://dusternumero.bandcamp.com/track/stratosphere', host:'Bandcamp' },
+  { title:'If I Needed You', artist:'Townes Van Zandt', kind:'country / folk', mood:'peaceful', note:'Listen for the small details in the delivery rather than waiting for a dramatic musical change.', url:'https://townesvanzandt.bandcamp.com/track/if-i-needed-you', host:'Bandcamp' },
+  { title:'Big Day Coming', artist:'Yo La Tengo', kind:'indie rock', mood:'surprise', note:'Notice how slowly the song moves. Would you have stayed with it if a new recommendation were one click away?', url:'https://yolatengo.bandcamp.com/track/big-day-coming', host:'Bandcamp' },
+  { title:'Fearless', artist:'Pink Floyd', kind:'psychedelic rock', mood:'dreamy', note:'Listen for the relaxed guitar figure, and how the arrangement makes room for the song to unfold.', url:'https://www.youtube.com/watch?v=IkgaMFjo_lI', host:'YouTube (official audio)' }
+];
+const $=id=>document.getElementById(id);
+const views=['home','song-view','summary','about'];
+let state={mood:null,index:0,shown:[],saves:[],nexts:0,links:0,found:null,previous:'home'};
+function show(view){for(const v of views)$(v).hidden=(v!==view);$('header-counter').innerHTML=(view==='song-view'&&state.shown.length>1)?`<span>discoveries</span><strong>${state.shown.length} / 6</strong>`:'<span>music discovery</span>';window.scrollTo(0,0);}
+function current(){return songs[state.index]}
+function setMood(m){const indexMap={energetic:0,dreamy:1,melancholy:2,peaceful:3,surprise:4};state={mood:m,index:indexMap[m],shown:[indexMap[m]],saves:[],nexts:0,links:0,found:null,previous:'home'};renderSong();}
+function renderSong(){const s=current(),n=state.shown.length;$('mood-context').textContent=n===1?(state.mood==='surprise'?'A surprise selection':`For a ${state.mood} mood`):'Another recommendation';$('song-number').textContent=String(n).padStart(2,'0')+' / 06';$('song-title').textContent=s.title;$('song-artist').textContent=s.artist;$('song-thought').textContent=s.note;$('listen-link').href=s.url;$('provider-hint').textContent=`Opens ${s.host} in a new tab`;$('save-button').textContent=state.saves.includes(state.index)?'♥ Saved to your list':'♡ Save this song';$('progress-box').hidden=n<2;$('progress-number').textContent=n;$('shown-count').textContent=`${n} of 6 songs shown`;$('next-intro').textContent=n>2?'Keep your discoveries going.':'Or see where the collection takes you.';$('next-button').classList.toggle('onward',n>2);$('next-button').querySelector('span:first-child').textContent=n===6?'See your session':'Discover another song';show('song-view');}
+function next(){if(state.shown.length>=songs.length){renderSummary();return}state.nexts++;state.index=(state.index+1)%songs.length;state.shown.push(state.index);renderSong()}
+function renderSummary(){show('summary');$('total-discoveries').textContent=state.shown.length;$('total-nexts').textContent=state.nexts;$('total-opened').textContent=state.links;$('first-intention').innerHTML=`<strong>Your starting point:</strong> ${state.mood==='surprise'?'Surprise me':'Something '+state.mood}.`;$('found-line').innerHTML=state.found!==null?`<strong>You chose:</strong> ${songs[state.found].title} by ${songs[state.found].artist}. That choice adds zero to your discovery score.`:'<strong>The site has no record of a favorite.</strong> That does not mean you found nothing.';const titles=state.saves.map(i=>`${songs[i].title} — ${songs[i].artist}`);$('saved-summary').textContent=titles.length?`Saved by you (${titles.length}): ${titles.join('; ')}.`:'You did not save a song here. That does not tell us how you felt about the music.'}
+function goHome(){state={mood:null,index:0,shown:[],saves:[],nexts:0,links:0,found:null,previous:'home'};show('home')}
+$('moods').addEventListener('click',e=>{const b=e.target.closest('[data-mood]');if(b)setMood(b.dataset.mood)});
+$('save-button').addEventListener('click',()=>{const pos=state.saves.indexOf(state.index);if(pos>=0)state.saves.splice(pos,1);else state.saves.push(state.index);$('save-button').textContent=state.saves.includes(state.index)?'♥ Saved to your list':'♡ Save this song'});
+$('one-button').addEventListener('click',()=>{state.found=state.index;renderSummary()});
+$('next-button').addEventListener('click',next);$('end-button').addEventListener('click',renderSummary);$('restart-button').addEventListener('click',goHome);$('listen-link').addEventListener('click',()=>{state.links++});
+$('brand').addEventListener('click',e=>{e.preventDefault();goHome()});
+$('about-link').addEventListener('click',e=>{e.preventDefault();state.previous=views.find(v=>!$(v).hidden)||'home';show('about')});
+$('back-button').addEventListener('click',()=>{if(state.previous==='song-view')renderSong();else if(state.previous==='summary')renderSummary();else show('home')});
+window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('about').hidden)$('back-button').click()});
+show('home');
+</script>
+</body></html>
